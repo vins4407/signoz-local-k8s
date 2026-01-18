@@ -1,0 +1,52 @@
+# K8s-infra values for local Kind cluster monitoring
+global:
+  clusterName: "kind-signoz-cluster"
+  deploymentEnvironment: "local"
+  cloud: other
+
+# SigNoz OTEL Collector endpoint (internal service in signoz-ns namespace)
+otelCollectorEndpoint: signoz-otel-collector.signoz-ns.svc.cluster.local:4317
+otelInsecure: true
+
+# Presets for what to collect
+presets:
+  otlpExporter:
+    enabled: true
+  # Collect host metrics (CPU, memory, disk, network)
+  hostMetrics:
+    enabled: true
+  # Collect Kubernetes cluster metrics
+  clusterMetrics:
+    enabled: true
+  # Collect Kubelet metrics
+  kubeletMetrics:
+    enabled: true
+  # Collect Kubernetes events
+  kubernetesEvents:
+    enabled: true
+  # Collect logs from containers
+  logsCollection:
+    enabled: true
+    includeCollectorLogs: false
+
+# OtelAgent runs as DaemonSet on each node
+otelAgent:
+  enabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 200m
+      memory: 512Mi
+
+# OtelDeployment runs as Deployment for cluster-wide metrics
+otelDeployment:
+  enabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 200m
+      memory: 512Mi

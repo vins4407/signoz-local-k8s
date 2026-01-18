@@ -2,7 +2,7 @@
 // OpenTelemetry Auto-Instrumentation Setup
 // =============================================================================
 // 
-// This is ALL you need to set up - just like Datadog APM!
+// This is ALL you need to set up an APM!
 // Once this file is loaded, everything is automatically instrumented:
 //
 // ✅ HTTP requests (incoming Express routes)
@@ -32,7 +32,7 @@ const { BatchLogRecordProcessor, LoggerProvider } = require('@opentelemetry/sdk-
 const { logs } = require('@opentelemetry/api-logs');
 
 // =============================================================================
-// Configuration - Only these environment variables needed (like Datadog)
+// Configuration - Only these environment variables needed
 // =============================================================================
 const OTEL_EXPORTER_OTLP_ENDPOINT = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://localhost:4317';
 const OTEL_SERVICE_NAME = process.env.OTEL_SERVICE_NAME || 'my-service';

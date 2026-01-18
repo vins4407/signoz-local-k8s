@@ -1,5 +1,4 @@
 // Load instrumentation first - MUST be before other imports
-// This single line is ALL you need - just like Datadog!
 require('./instrumentation');
 
 const express = require('express');
@@ -222,7 +221,6 @@ app.listen(PORT, () => {
     logger.info(`🚀 SigNoz Demo App running on port ${PORT}`);
     logger.info('');
     logger.info('✨ Auto-instrumentation is handling all tracing automatically!');
-    logger.info('   No manual span creation needed - just like Datadog APM.');
     logger.info('');
     logger.info('Available endpoints:');
     logger.info('  GET  /health       - Health check');

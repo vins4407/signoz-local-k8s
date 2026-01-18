@@ -2,7 +2,13 @@
 
 A complete local setup for running [SigNoz](https://signoz.io/) on Kubernetes using Kind, with a fully instrumented demo application demonstrating OpenTelemetry auto-instrumentation.
 
-![SigNoz](https://signoz.io/img/signoz-dark.svg)
+
+
+I came across [SigNoz](https://signoz.io/) a few days back while I was working on the LGTM stack (Loki, Grafana, Tempo, Mimir) to set up a monitoring and observability solution. The SigNoz UI fascinated me a lot it's clean, intuitive, and brings together traces, logs, and metrics in one unified platform.
+
+I wanted to explore it further and thought others might be interested too. So I put together this repository with everything you need to get SigNoz running locally on Kubernetes in minutes.
+
+**If you're also looking to explore SigNoz, feel free to use this setup it's easy, convenient, and quick to get started!**
 
 ## 🎯 What This Repository Provides
 
@@ -25,19 +31,19 @@ A complete local setup for running [SigNoz](https://signoz.io/) on Kubernetes us
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                        Kind Cluster                                  │
-│                                                                      │
+│                        Kind Cluster                                 │
+│                                                                     │
 │  ┌─────────────────────────┐    ┌─────────────────────────────────┐ │
 │  │   Control Plane Node    │    │         Worker Node             │ │
 │  │                         │    │                                 │ │
-│  │  • k8s-infra-otel-agent │    │  • SigNoz (UI + Backend)       │ │
-│  │                         │    │  • ClickHouse                  │ │
-│  │                         │    │  • Zookeeper                   │ │
-│  │                         │    │  • OTEL Collector              │ │
-│  │                         │    │  • k8s-infra agents            │ │
-│  │                         │    │  • Demo App (2 replicas)       │ │
+│  │  • k8s-infra-otel-agent │    │  • SigNoz (UI + Backend)        │ │
+│  │                         │    │  • ClickHouse                   │ │
+│  │                         │    │  • Zookeeper                    │ │
+│  │                         │    │  • OTEL Collector               │ │
+│  │                         │    │  • k8s-infra agents             │ │
+│  │                         │    │  • Demo App (2 replicas)        │ │
 │  └─────────────────────────┘    └─────────────────────────────────┘ │
-│                                                                      │
+│                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
                     ↓                           ↓
               localhost:8080              localhost:30080
@@ -203,7 +209,7 @@ Navigate to **Services** to see your `signoz-demo-app` with:
 
 ## 🎓 Key Concept: Zero-Code Instrumentation
 
-The demo app demonstrates **OpenTelemetry auto-instrumentation** - similar to Datadog APM:
+The demo app demonstrates **OpenTelemetry auto-instrumentation** :
 
 ```javascript
 // This is ALL you need to add to your app:
@@ -263,11 +269,3 @@ signoz-local-k8s/
 - [SigNoz GitHub](https://github.com/SigNoz/signoz)
 - [OpenTelemetry Documentation](https://opentelemetry.io/docs/)
 - [Kind Documentation](https://kind.sigs.k8s.io/)
-
-## 📝 License
-
-MIT License - feel free to use this for your own projects!
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.

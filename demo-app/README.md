@@ -1,40 +1,7 @@
 # SigNoz Demo Application
 
-A Node.js application with **zero-code instrumentation** using OpenTelemetry - just like Datadog APM!
+A Node.js application with **zero-code instrumentation** using OpenTelemetry !
 
-## 🎯 Key Point: Auto-Instrumentation
-
-**You don't need to manually add spans to every endpoint!** OpenTelemetry's auto-instrumentation handles everything:
-
-```javascript
-// This is ALL the code you need to add to your app:
-require('./instrumentation');
-
-// That's it! Everything below is your normal Express app
-const express = require('express');
-const app = express();
-
-app.get('/api/users', async (req, res) => {
-  // This endpoint is automatically traced - no manual spans needed!
-  const users = await db.query('SELECT * FROM users'); // DB query also traced!
-  res.json(users);
-});
-```
-
-## ✅ What's Automatically Instrumented
-
-| Library/Framework | Auto-Traced |
-|-------------------|-------------|
-| Express routes | ✅ All incoming HTTP requests |
-| HTTP clients (axios, fetch) | ✅ All outgoing HTTP calls |
-| PostgreSQL (pg) | ✅ All database queries |
-| MySQL (mysql2) | ✅ All database queries |
-| MongoDB | ✅ All database operations |
-| Redis | ✅ All cache operations |
-| gRPC | ✅ All gRPC calls |
-| GraphQL | ✅ All GraphQL queries |
-| AWS SDK | ✅ All AWS service calls |
-| Winston/Pino logs | ✅ Auto-correlated with trace IDs |
 
 ## 📊 Telemetry Data Sent to SigNoz
 
@@ -132,7 +99,7 @@ Open **<http://localhost:8080>** and explore:
 
 ## 🔧 Configuration
 
-### Environment Variables (like Datadog)
+### Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
